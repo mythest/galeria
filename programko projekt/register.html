@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrácia</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 24px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: #f1f5f9;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image:
+                linear-gradient(rgba(139, 92, 246, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.035) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        .auth-box {
+            width: min(100%, 450px);
+            max-width: 450px;
+
+            background: linear-gradient(145deg, #151c30, #11182b);
+            border: 1px solid rgba(139, 92, 246, 0.55);
+            border-radius: 14px;
+
+            padding: 36px;
+            box-sizing: border-box;
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+
+            animation: registerOpen 0.5s ease;
+        }
+
+        .auth-eyebrow {
+            margin: 0 0 10px;
+            color: #38bdf8;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .auth-box h2 {
+            text-align: center;
+            color: #38bdf8;
+            font-size: 34px;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .auth-description {
+            margin: 0 0 28px;
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .auth-box label {
+            display: block;
+            margin-bottom: 7px;
+
+            color: #cbd5e1;
+            font-weight: bold;
+        }
+
+        .auth-box input {
+            width: 100%;
+            padding: 13px;
+
+            margin-bottom: 20px;
+
+            box-sizing: border-box;
+
+            background: #0b1020;
+            color: white;
+
+            border: 1px solid #475569;
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 15px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .auth-box input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+        }
+
+        .field-error {
+            margin: -13px 0 16px;
+            color: #fca5a5;
+            font-size: 13px;
+        }
+
+        .auth-box button {
+            width: 100%;
+            padding: 14px;
+
+            background: #8b5cf6;
+            color: white;
+
+            border: none;
+            border-radius: 8px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .auth-box button:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        .auth-box button:focus-visible {
+            outline: 3px solid #38bdf8;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 480px) {
+            .auth-box {
+                padding: 28px 22px;
+            }
+        }
+
+        @keyframes registerOpen {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-box">
+
+        <p class="auth-eyebrow">Moja herná galéria</p>
+        <h2>Registrácia</h2>
+        <p class="auth-description">Vytvor si profil a pokračuj k svojim obľúbeným hrám.</p>
+
+        <form id="registration-form" novalidate>
+
+            <label for="meno">Meno</label>
+            <input
+                type="text"
+                id="meno"
+                placeholder="Zadaj meno"
+                aria-describedby="meno-error"
+            >
+            <p class="field-error" id="meno-error" role="alert" hidden></p>
+
+            <label for="email">Email</label>
+            <input
+                type="text"
+                id="email"
+                placeholder="Zadaj email"
+                inputmode="email"
+                autocomplete="email"
+                aria-describedby="email-error"
+            >
+            <p class="field-error" id="email-error" role="alert" hidden></p>
+
+            <label for="heslo">Heslo</label>
+            <input
+                type="password"
+                id="heslo"
+                placeholder="Zadaj heslo"
+                autocomplete="new-password"
+                aria-describedby="heslo-error"
+            >
+            <p class="field-error" id="heslo-error" role="alert" hidden></p>
+
+            <button type="submit">
+                Zaregistrovať
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+        const registrationForm = document.getElementById("registration-form");
+        const nameInput = document.getElementById("meno");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("heslo");
+
+        function showFieldError(input, message) {
+            const error = document.getElementById(`${input.id}-error`);
+            error.textContent = message;
+            error.hidden = !message;
+            input.setAttribute("aria-invalid", String(Boolean(message)));
+        }
+
+        registrationForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            const errors = [];
+            const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+            const passwordIsValid =
+                password.length >= 8 &&
+                /\p{L}/u.test(password) &&
+                /\p{N}/u.test(password) &&
+                /[^\p{L}\p{N}\s]/u.test(password);
+
+            showFieldError(nameInput, name ? "" : "Zadaj svoje meno.");
+            showFieldError(emailInput, emailIsValid ? "" : "Zadaj platnú emailovú adresu.");
+            showFieldError(
+                passwordInput,
+                passwordIsValid
+                    ? ""
+                    : "Heslo musí mať aspoň 8 znakov, písmeno, číslo a špeciálny znak."
+            );
+
+            if (!name) errors.push(nameInput);
+            if (!emailIsValid) errors.push(emailInput);
+            if (!passwordIsValid) errors.push(passwordInput);
+
+            if (errors.length) {
+                errors[0].focus();
+                return;
+            }
+
+            window.location.href = "games.html";
+        });
+    </script>
+
+</body>
+
+</html>
