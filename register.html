@@ -101,6 +101,12 @@
             box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
         }
 
+        .field-error {
+            margin: -13px 0 16px;
+            color: #fca5a5;
+            font-size: 13px;
+        }
+
         .auth-box button {
             width: 100%;
             padding: 14px;
@@ -159,31 +165,37 @@
         <h2>Registrácia</h2>
         <p class="auth-description">Vytvor si profil a pokračuj k svojim obľúbeným hrám.</p>
 
-        <form onsubmit="registrovat(event)">
+        <form id="registration-form" novalidate>
 
             <label for="meno">Meno</label>
             <input
                 type="text"
                 id="meno"
                 placeholder="Zadaj meno"
-                required
+                aria-describedby="meno-error"
             >
+            <p class="field-error" id="meno-error" role="alert" hidden></p>
 
             <label for="email">Email</label>
             <input
-                type="email"
+                type="text"
                 id="email"
                 placeholder="Zadaj email"
-                required
+                inputmode="email"
+                autocomplete="email"
+                aria-describedby="email-error"
             >
+            <p class="field-error" id="email-error" role="alert" hidden></p>
 
             <label for="heslo">Heslo</label>
             <input
                 type="password"
                 id="heslo"
                 placeholder="Zadaj heslo"
-                required
+                autocomplete="new-password"
+                aria-describedby="heslo-error"
             >
+            <p class="field-error" id="heslo-error" role="alert" hidden></p>
 
             <button type="submit">
                 Zaregistrovať
@@ -194,11 +206,52 @@
     </div>
 
     <script>
-        function registrovat(event) {
+        const registrationForm = document.getElementById("registration-form");
+        const nameInput = document.getElementById("meno");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("heslo");
+
+        function showFieldError(input, message) {
+            const error = document.getElementById(`${input.id}-error`);
+            error.textContent = message;
+            error.hidden = !message;
+            input.setAttribute("aria-invalid", String(Boolean(message)));
+        }
+
+        registrationForm.addEventListener("submit", (event) => {
             event.preventDefault();
 
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            const errors = [];
+            const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+            const passwordIsValid =
+                password.length >= 8 &&
+                /\p{L}/u.test(password) &&
+                /\p{N}/u.test(password) &&
+                /[^\p{L}\p{N}\s]/u.test(password);
+
+            showFieldError(nameInput, name ? "" : "Zadaj svoje meno.");
+            showFieldError(emailInput, emailIsValid ? "" : "Zadaj platnú emailovú adresu.");
+            showFieldError(
+                passwordInput,
+                passwordIsValid
+                    ? ""
+                    : "Heslo musí mať aspoň 8 znakov, písmeno, číslo a špeciálny znak."
+            );
+
+            if (!name) errors.push(nameInput);
+            if (!emailIsValid) errors.push(emailInput);
+            if (!passwordIsValid) errors.push(passwordInput);
+
+            if (errors.length) {
+                errors[0].focus();
+                return;
+            }
+
             window.location.href = "games.html";
-        }
+        });
     </script>
 
 </body>

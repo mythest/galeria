@@ -19,6 +19,118 @@
             background-size: 36px 36px;
         }
 
+        .galeria-tools {
+            max-width: 1200px;
+            margin: 0 auto 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-button,
+        .cart-summary {
+            width: 132px;
+            height: 44px;
+            box-sizing: border-box;
+            padding: 0 12px;
+            border: 1px solid rgba(139, 92, 246, 0.55);
+            border-radius: 7px;
+            background: #151c30;
+            color: #f1f5f9;
+            font: inherit;
+            font-weight: bold;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .cart {
+            position: relative;
+        }
+
+        .cart-summary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            list-style: none;
+            white-space: nowrap;
+        }
+
+        .cart-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .cart-count {
+            min-width: 22px;
+            padding: 3px 6px;
+            border-radius: 999px;
+            background: #8b5cf6;
+            color: #fff;
+            text-align: center;
+        }
+
+        .cart-panel {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            z-index: 20;
+            width: min(320px, calc(100vw - 40px));
+            padding: 16px;
+            border: 1px solid rgba(139, 92, 246, 0.55);
+            border-radius: 8px;
+            background: #151c30;
+            color: #f1f5f9;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .cart-panel ul {
+            display: grid;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .cart-remove,
+        .cart-clear {
+            padding: 6px 9px;
+            border: 1px solid rgba(139, 92, 246, 0.55);
+            border-radius: 5px;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .cart-clear {
+            margin-top: 14px;
+        }
+
+        .cart-empty {
+            margin: 0;
+            color: #94a3b8;
+        }
+
+        .cart-status {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
         .galeria-header {
             position: relative;
             min-height: 320px;
@@ -461,6 +573,7 @@
             text-decoration: none;
             font-size: 15px;
             font-weight: bold;
+            font-family: inherit;
 
             cursor: pointer;
             transition: 0.2s ease;
@@ -471,10 +584,98 @@
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
         }
+
+        .zakupit-btn:focus-visible,
+        .theme-button:focus-visible,
+        .cart-summary:focus-visible,
+        .cart-remove:focus-visible,
+        .cart-clear:focus-visible {
+            outline: 3px solid #38bdf8;
+            outline-offset: 3px;
+        }
+
+        body.light-theme {
+            background-color: #e6e9ef;
+            background-image:
+                linear-gradient(rgba(139, 92, 246, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.035) 1px, transparent 1px);
+            color: #293448;
+        }
+
+        body.light-theme .karta,
+        body.light-theme .cart-summary,
+        body.light-theme .cart-panel,
+        body.light-theme .theme-button,
+        body.light-theme .logout-button {
+            background-color: #e1e5ec;
+            color: #293448;
+        }
+
+        body.light-theme .obsah p,
+        body.light-theme .galeria-header .galeria-intro,
+        body.light-theme .cart-empty {
+            color: #566174;
+        }
+
+        body.light-theme .galeria-header::after {
+            background: linear-gradient(90deg, rgba(24, 27, 46, 0.88) 0%, rgba(36, 34, 60, 0.64) 42%, rgba(36, 34, 60, 0.12) 100%);
+        }
+
+        body.light-theme .galeria-header h1,
+        body.light-theme .galeria-header p,
+        body.light-theme .galeria-slide-label {
+            text-shadow: 0 1px 5px rgba(7, 10, 20, 0.65);
+        }
+
+        body.light-theme .galeria-header h1 {
+            color: #ddd6fe;
+        }
+
+        body.light-theme .galeria-header .galeria-intro {
+            color: #e2e8f0;
+        }
+
+        body.light-theme .modal-box::after {
+            background: rgba(230, 233, 239, 0.88);
+        }
+
+        body.light-theme .modal-box p {
+            color: #293448 !important;
+        }
+
+        body.light-theme .karta {
+            border-color: rgba(139, 92, 246, 0.16);
+            box-shadow: 0 4px 10px rgba(41, 52, 72, 0.12);
+        }
+
+        @media (max-width: 600px) {
+            .galeria-tools {
+                margin-bottom: 10px;
+            }
+
+            body.light-theme .galeria-header::after {
+                background: linear-gradient(180deg, rgba(24, 27, 46, 0.12) 0%, rgba(24, 27, 46, 0.68) 45%, rgba(24, 27, 46, 0.94) 100%);
+            }
+        }
     </style>
 </head>
 
 <body>
+
+    <div class="galeria-tools">
+        <button class="theme-button" id="theme-toggle" type="button">Svetlá téma</button>
+        <details class="cart">
+            <summary class="cart-summary">
+                Košík <span class="cart-count" id="cart-count">0</span>
+            </summary>
+            <div class="cart-panel">
+                <p class="cart-empty" id="cart-empty">Košík je zatiaľ prázdny.</p>
+                <ul id="cart-items"></ul>
+                <button class="cart-clear" id="cart-clear" type="button" hidden>Vyprázdniť košík</button>
+            </div>
+        </details>
+    </div>
+    <p class="cart-status" id="cart-status" aria-live="polite"></p>
 
     <header class="galeria-header">
         <img class="galeria-banner-image" id="galeria-banner-image" src="ahakukaj.jpg" alt="" aria-hidden="true">
@@ -608,9 +809,10 @@
                     Detroit má nádherný príbeh o tom, kam by sa technológie mohli dostať už
                     o pár rokov, a zároveň používa androidov ako silnú metaforu rasizmu.
                 </p>
-                <a href="https://store.steampowered.com/app/1222140/Detroit_Become_Human/" class="tlacitko zakupit-btn">
+                <button type="button" class="tlacitko zakupit-btn" data-game-id="detroit"
+                    data-store-url="https://store.steampowered.com/app/1222140/Detroit_Become_Human/">
                     Zakúpiť
-                </a>
+                </button>
                 <button class="tlacitko zatvorit-btn">Zavrieť</button>
             </div>
         </div>
@@ -627,9 +829,10 @@
                     celý sám a aj keď gameplay nie je nič šialené, postavy, budovanie sveta
                     a hlavne scenár sú nádherné.
                 </p>
-                <a href="https://store.steampowered.com/app/391540/Undertale/" class="tlacitko zakupit-btn">
+                <button type="button" class="tlacitko zakupit-btn" data-game-id="undertale"
+                    data-store-url="https://store.steampowered.com/app/391540/Undertale/">
                     Zakúpiť
-                </a>
+                </button>
                 <button class="tlacitko zatvorit-btn">Zavrieť</button>
             </div>
         </div>
@@ -645,9 +848,10 @@
                     začínajú úplne na dne a postupne sa dostávajú aspoň na nulu. Popritom
                     ukazujú, že sú stále len ľudia.
                 </p>
-                <a href="https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/" class="tlacitko zakupit-btn">
+                <button type="button" class="tlacitko zakupit-btn" data-game-id="rdr2"
+                    data-store-url="https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/">
                     Zakúpiť
-                </a>
+                </button>
                 <button class="tlacitko zatvorit-btn">Zavrieť</button>
             </div>
         </div>
@@ -663,10 +867,10 @@
                     Minecraft je hra môjho detstva. Na prvý pohľad je jednoduchý, ale dá
                     sa v ňom postaviť a vymyslieť takmer čokoľvek, aj úplne šialené veci.
                 </p>
-                <a href="https://www.minecraft.net/store/minecraft-java-bedrock-edition-pc"
-                    class="tlacitko zakupit-btn">
+                <button type="button" class="tlacitko zakupit-btn" data-game-id="minecraft"
+                    data-store-url="https://www.minecraft.net/store/minecraft-java-bedrock-edition-pc">
                     Zakúpiť
-                </a>
+                </button>
                 <button class="tlacitko zatvorit-btn">Zavrieť</button>
             </div>
         </div>
@@ -720,9 +924,10 @@
                     S kamošmi je F1 25 úplný peak. Netreba k tomu veľa dodávať, najlepšie
                     chvíle sú tie spoločné preteky.
                 </p>
-                <a href="https://store.steampowered.com/app/3059520/F1_25/" class="tlacitko zakupit-btn">
+                <button type="button" class="tlacitko zakupit-btn" data-game-id="f1"
+                    data-store-url="https://store.steampowered.com/app/3059520/F1_25/">
                     Zakúpiť
-                </a>
+                </button>
                 <button class="tlacitko zatvorit-btn">Zavrieť</button>
             </div>
         </div>
@@ -766,15 +971,151 @@
                     neverí. To, čo som sám videl, mi nikto nevezme. Phasmophobia je pre
                     mňa skvelá hra, ktorá túto tému vystihuje.
                 </p>
-                <a href="https://store.steampowered.com/app/739630/Phasmophobia/" class="tlacitko zakupit-btn">
+                <button type="button" class="tlacitko zakupit-btn" data-game-id="phasmophobia"
+                    data-store-url="https://store.steampowered.com/app/739630/Phasmophobia/">
                     Zakúpiť
-                </a>
+                </button>
                 <button class="tlacitko zatvorit-btn">Zavrieť</button>
             </div>
         </div>
     </div>
 
    <script>
+
+const cartStorageKey = 'mojaGaleria.cart';
+const themeStorageKey = 'mojaGaleria.theme';
+const gamesForSale = new Map([
+    ['detroit', { name: 'Detroit: Become Human' }],
+    ['undertale', { name: 'Undertale' }],
+    ['rdr2', { name: 'Red Dead Redemption 2' }],
+    ['minecraft', { name: 'Minecraft' }],
+    ['f1', { name: 'F1 25' }],
+    ['phasmophobia', { name: 'Phasmophobia' }]
+]);
+const cartElement = document.querySelector('.cart');
+const cartCount = document.getElementById('cart-count');
+const cartItems = document.getElementById('cart-items');
+const cartEmpty = document.getElementById('cart-empty');
+const cartClearButton = document.getElementById('cart-clear');
+const cartStatus = document.getElementById('cart-status');
+const themeToggle = document.getElementById('theme-toggle');
+
+function loadCart() {
+    try {
+        const savedCart = localStorage.getItem(cartStorageKey);
+        if (!savedCart) return [];
+
+        const parsedCart = JSON.parse(savedCart);
+        if (!Array.isArray(parsedCart)) {
+            throw new TypeError('Uložený košík nemá platný formát.');
+        }
+
+        return [...new Set(parsedCart.filter((gameId) => gamesForSale.has(gameId)))];
+    } catch (error) {
+        console.error('Košík sa nepodarilo načítať z úložiska.', error);
+        return [];
+    }
+}
+
+let cart = loadCart();
+
+function saveCart() {
+    try {
+        localStorage.setItem(cartStorageKey, JSON.stringify(cart));
+    } catch (error) {
+        console.error('Košík sa nepodarilo uložiť. Zmeny sa po obnovení stránky nezachovajú.', error);
+    }
+}
+
+function renderCart() {
+    cartCount.textContent = String(cart.length);
+    cartItems.replaceChildren();
+
+    cart.forEach((gameId) => {
+        const item = document.createElement('li');
+        const name = document.createElement('span');
+        const storeLink = document.createElement('a');
+        const removeButton = document.createElement('button');
+        const game = gamesForSale.get(gameId);
+
+        item.className = 'cart-item';
+        name.textContent = game.name;
+        storeLink.className = 'cart-remove';
+        storeLink.href = document.querySelector(`[data-game-id="${gameId}"]`).dataset.storeUrl;
+        storeLink.textContent = 'Obchod';
+        removeButton.className = 'cart-remove';
+        removeButton.type = 'button';
+        removeButton.dataset.removeGame = gameId;
+        removeButton.textContent = 'Odstrániť';
+        item.append(name, storeLink, removeButton);
+        cartItems.append(item);
+    });
+
+    cartEmpty.hidden = cart.length > 0;
+    cartClearButton.hidden = cart.length === 0;
+}
+
+document.querySelectorAll('.zakupit-btn[data-game-id]').forEach((button) => {
+    button.addEventListener('click', () => {
+        const gameId = button.dataset.gameId;
+        const game = gamesForSale.get(gameId);
+        if (!game) return;
+
+        if (cart.includes(gameId)) {
+            cartStatus.textContent = `${game.name} už je v košíku.`;
+        } else {
+            cart.push(gameId);
+            saveCart();
+            renderCart();
+            cartStatus.textContent = `${game.name} bola pridaná do košíka.`;
+        }
+
+        button.closest('.modal').classList.remove('active');
+        cartElement.open = true;
+    });
+});
+
+cartItems.addEventListener('click', (event) => {
+    const removeButton = event.target.closest('[data-remove-game]');
+    if (!removeButton) return;
+
+    cart = cart.filter((gameId) => gameId !== removeButton.dataset.removeGame);
+    saveCart();
+    renderCart();
+});
+
+cartClearButton.addEventListener('click', () => {
+    cart = [];
+    saveCart();
+    renderCart();
+    cartStatus.textContent = 'Košík bol vyprázdnený.';
+});
+
+function applyTheme(theme) {
+    const isLightTheme = theme === 'light';
+    document.body.classList.toggle('light-theme', isLightTheme);
+    themeToggle.textContent = isLightTheme ? 'Tmavá téma' : 'Svetlá téma';
+}
+
+try {
+    applyTheme(localStorage.getItem(themeStorageKey));
+} catch (error) {
+    console.error('Nastavenú tému sa nepodarilo načítať.', error);
+    applyTheme('dark');
+}
+
+themeToggle.addEventListener('click', () => {
+    const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+    applyTheme(nextTheme);
+
+    try {
+        localStorage.setItem(themeStorageKey, nextTheme);
+    } catch (error) {
+        console.error('Tému sa nepodarilo uložiť. Po obnovení stránky sa nastavenie neuchová.', error);
+    }
+});
+
+renderCart();
 
 const gallerySlides = [
     { title: 'Detroit: Become Human', image: 'ahakukaj.jpg', position: 'center center' },
